@@ -22,10 +22,11 @@ const skills = [
 
 
 // =====================================
-// LOGO FUNCTION
+// LOGO LOADING
 // =====================================
 
 function createLogo(name, fallback) {
+
     const box = document.createElement("span");
 
     box.className = "skill-icon";
@@ -34,13 +35,15 @@ function createLogo(name, fallback) {
 
     image.alt = "";
 
+    image.addEventListener("error", () => {
+
+        box.textContent = fallback;
+
+    });
+
     image.src =
         "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/" +
         name + "/" + name + "-original.svg";
-
-    image.addEventListener("error", () => {
-        box.textContent = fallback;
-    });
 
     box.appendChild(image);
 
@@ -52,10 +55,15 @@ function createLogo(name, fallback) {
 // DISPLAY SKILLS
 // =====================================
 
-const skillsGrid = document.getElementById("skillsGrid");
+const skillsGrid =
+    document.getElementById("skillsGrid");
 
 if (skillsGrid) {
+
+    skillsGrid.replaceChildren();
+
     skills.forEach(skill => {
+
         const item = document.createElement("div");
 
         item.className = "skill";
@@ -89,15 +97,9 @@ if (skillsGrid) {
 
         track.setAttribute("role", "progressbar");
 
-        track.setAttribute(
-            "aria-label",
-            skill.name
-        );
+        track.setAttribute("aria-label", skill.name);
 
-        track.setAttribute(
-            "aria-valuenow",
-            skill.value
-        );
+        track.setAttribute("aria-valuenow", skill.value);
 
         track.setAttribute("aria-valuemin", "0");
 
@@ -116,7 +118,9 @@ if (skillsGrid) {
         item.append(logo, info);
 
         skillsGrid.appendChild(item);
+
     });
+
 }
 
 
@@ -125,37 +129,48 @@ if (skillsGrid) {
 // =====================================
 
 const tools = [
+
     {
         name: "VS Code",
         icon: "vscode",
         fallback: "VS"
     },
+
     {
         name: "PyCharm",
         icon: "pycharm",
         fallback: "PC"
     },
+
     {
         name: "GitHub",
         icon: "github",
         fallback: "GH"
     },
+
     {
         name: "Kaggle",
         icon: "kaggle",
         fallback: "K"
     },
+
     {
         name: "Google Colab",
         icon: "googlecolab",
         fallback: "GC"
     }
+
 ];
 
-const toolsGrid = document.getElementById("toolsGrid");
+const toolsGrid =
+    document.getElementById("toolsGrid");
 
 if (toolsGrid) {
+
+    toolsGrid.replaceChildren();
+
     tools.forEach(tool => {
+
         const item = document.createElement("div");
 
         item.className = "tool-item";
@@ -174,13 +189,18 @@ if (toolsGrid) {
         item.append(logo, name);
 
         toolsGrid.appendChild(item);
+
     });
+
 }
 
 
 // =====================================
 // PROFILE PHOTO
 // =====================================
+
+// Relative paths work inside GitHub Pages
+// repository websites.
 
 document.querySelectorAll(".profile-image")
     .forEach(image => {
@@ -191,32 +211,52 @@ document.querySelectorAll(".profile-image")
             );
 
         function showPhoto() {
+
             image.hidden = false;
 
             if (placeholder) {
                 placeholder.hidden = true;
             }
+
         }
 
-        image.addEventListener(
-            "load",
-            showPhoto
-        );
+        function showPlaceholder() {
 
-        image.addEventListener("error", () => {
             image.hidden = true;
 
             if (placeholder) {
                 placeholder.hidden = false;
             }
-        });
 
-        if (
-            image.complete &&
-            image.naturalWidth > 0
-        ) {
+        }
+
+        image.addEventListener("load", showPhoto);
+
+        image.addEventListener("error", showPlaceholder);
+
+        image.src = new URL(
+            "assets/profile.jpeg",
+            document.baseURI
+        ).href;
+
+        if (image.complete && image.naturalWidth > 0) {
             showPhoto();
         }
+
+    });
+
+
+// =====================================
+// RESUME DOWNLOAD
+// =====================================
+
+document.querySelectorAll("a[download]")
+    .forEach(link => {
+
+        link.href = new URL(
+            "assets/resume.pdf",
+            document.baseURI
+        ).href;
 
     });
 
@@ -226,7 +266,9 @@ document.querySelectorAll(".profile-image")
 // =====================================
 
 const projects = [
+
     {
+
         title:
             "Intelligent Adaptive Traffic Management & Signal Optimization System",
 
@@ -243,9 +285,11 @@ const projects = [
             "Optimization",
             "AI"
         ]
+
     },
 
     {
+
         title:
             "Satellite Communication & Remote-Control System (IEEE Project)",
 
@@ -262,9 +306,11 @@ const projects = [
             "Communication",
             "IEEE Project"
         ]
+
     },
 
     {
+
         title:
             "IoT-Based Smart Safety Monitoring & Alert System",
 
@@ -281,9 +327,11 @@ const projects = [
             "Sensors",
             "Monitoring"
         ]
+
     },
 
     {
+
         title:
             "Website Traffic Growth & Trend Analysis",
 
@@ -300,9 +348,11 @@ const projects = [
             "Analytics",
             "Visualization"
         ]
+
     },
 
     {
+
         title:
             "QuizNova – Interactive C Programming Quiz Platform",
 
@@ -319,9 +369,11 @@ const projects = [
             "Quiz",
             "Learning"
         ]
+
     },
 
     {
+
         title:
             "AI-Powered Student Performance Analytics & Recommendation System",
 
@@ -338,7 +390,9 @@ const projects = [
             "Analytics",
             "Recommendation"
         ]
+
     }
+
 ];
 
 
@@ -349,6 +403,7 @@ const projects = [
 let projectIndex = 0;
 
 function projectVisibleCount() {
+
     if (window.innerWidth <= 520) {
         return 1;
     }
@@ -358,9 +413,12 @@ function projectVisibleCount() {
     }
 
     return 3;
+
 }
 
+
 function renderProjects() {
+
     const grid =
         document.getElementById("projectGrid");
 
@@ -478,6 +536,7 @@ function renderProjects() {
         dots.appendChild(dot);
 
     });
+
 }
 
 
@@ -509,15 +568,31 @@ document.getElementById("projectPrev")
 
 
 // =====================================
-// CERTIFICATE CAROUSEL
+// CERTIFICATE SETTINGS
 // =====================================
+
+// Your public GitHub repository
+
+const githubOwner =
+    "Keerthana-selvaraj1306";
+
+const githubRepo =
+    "tskeerthana";
 
 let certificates = [];
 
 let certificateIndex = 0;
 
 
-// Load certificates from Python
+// =====================================
+// LOAD CERTIFICATES
+// =====================================
+
+// GitHub Pages:
+// Reads certificate filenames from GitHub.
+//
+// Local Flask:
+// Uses the existing /api/certificates route.
 
 async function loadCertificates() {
 
@@ -526,31 +601,87 @@ async function loadCertificates() {
 
     if (!status) return;
 
+    status.textContent = "Loading certificates...";
+
     try {
 
-        const response =
-            await fetch("/api/certificates");
+        let files = [];
 
-        if (!response.ok) {
-            throw new Error(
-                "Unable to load certificates"
+        const isGitHubPages =
+            window.location.hostname.endsWith(".github.io");
+
+        if (isGitHubPages) {
+
+            const apiURL =
+                "https://api.github.com/repos/" +
+                githubOwner + "/" +
+                githubRepo +
+                "/contents/assets/certificates";
+
+            const response = await fetch(apiURL);
+
+            if (!response.ok) {
+
+                throw new Error(
+                    "GitHub certificate list could not be loaded. " +
+                    "Check the repository name and certificates folder."
+                );
+
+            }
+
+            const items = await response.json();
+
+            if (!Array.isArray(items)) {
+
+                throw new Error(
+                    "Invalid GitHub folder response."
+                );
+
+            }
+
+            files = items
+                .filter(item =>
+                    item.type === "file" &&
+                    /\.(png|jpe?g|webp)$/i.test(item.name)
+                )
+                .map(item => item.name);
+
+        } else {
+
+            const response = await fetch(
+                "/api/certificates"
             );
-        }
 
-        const files = await response.json();
+            if (!response.ok) {
+
+                throw new Error(
+                    "Start app.py to load certificates locally."
+                );
+
+            }
+
+            files = await response.json();
+
+        }
 
         if (!Array.isArray(files)) {
+
             throw new Error(
-                "Invalid certificate list"
+                "Invalid certificate list."
             );
+
         }
 
-        certificates = files;
+        certificates = files.sort((a, b) =>
+            a.localeCompare(b, undefined, {
+                numeric: true
+            })
+        );
 
         if (certificates.length === 0) {
 
             status.textContent =
-                "No certificates found.";
+                "No certificate images found.";
 
             updateCertButtons();
 
@@ -560,12 +691,16 @@ async function loadCertificates() {
 
         status.textContent = "";
 
+        certificateIndex = 0;
+
         renderCertificates();
 
     } catch (error) {
 
+        console.error(error);
+
         status.textContent =
-            "Certificates load aagala. Please start app.py.";
+            "Certificates could not load. Check the GitHub repository and assets/certificates folder.";
 
         updateCertButtons();
 
@@ -574,17 +709,27 @@ async function loadCertificates() {
 }
 
 
-// Certificate path
+// =====================================
+// CERTIFICATE IMAGE PATH
+// =====================================
 
 function certificatePath(file) {
 
-    return "/assets/certificates/" +
-        encodeURIComponent(file);
+    return new URL(
+
+        "assets/certificates/" +
+        encodeURIComponent(file),
+
+        document.baseURI
+
+    ).href;
 
 }
 
 
-// Display certificates vertically
+// =====================================
+// DISPLAY CERTIFICATES VERTICALLY
+// =====================================
 
 function renderCertificates() {
 
@@ -608,10 +753,12 @@ function renderCertificates() {
 
     }
 
-    // Two certificates vertically
+    // Show two certificates vertically.
 
-    const count =
-        Math.min(2, certificates.length);
+    const count = Math.min(
+        2,
+        certificates.length
+    );
 
     for (let i = 0; i < count; i++) {
 
@@ -645,6 +792,12 @@ function renderCertificates() {
             "Certificate " + (index + 1);
 
         image.loading = "lazy";
+
+        image.addEventListener("error", () => {
+
+            button.hidden = true;
+
+        });
 
         button.appendChild(image);
 
@@ -691,7 +844,9 @@ function renderCertificates() {
 }
 
 
-// Certificate arrow buttons
+// =====================================
+// CERTIFICATE ARROW BUTTONS
+// =====================================
 
 function updateCertButtons() {
 
@@ -739,10 +894,8 @@ document.getElementById("certPrev")
         if (!certificates.length) return;
 
         certificateIndex =
-            (
-                certificateIndex - 1
-                + certificates.length
-            ) % certificates.length;
+            (certificateIndex - 1 + certificates.length)
+            % certificates.length;
 
         renderCertificates();
 
@@ -793,6 +946,8 @@ const navigation =
 
 menuBtn?.addEventListener("click", () => {
 
+    if (!navigation) return;
+
     const open =
         navigation.classList.toggle("open");
 
@@ -838,7 +993,7 @@ navLinks.forEach(link => {
 const sections =
     document.querySelectorAll("section[id]");
 
-window.addEventListener("scroll", () => {
+function updateNavigation() {
 
     let current = "home";
 
@@ -848,9 +1003,7 @@ window.addEventListener("scroll", () => {
             section.getBoundingClientRect().top;
 
         if (top <= 150) {
-
             current = section.id;
-
         }
 
     });
@@ -858,13 +1011,22 @@ window.addEventListener("scroll", () => {
     navLinks.forEach(link => {
 
         link.classList.toggle(
+
             "active",
+
             link.getAttribute("href") === "#" + current
+
         );
 
     });
 
-}, { passive: true });
+}
+
+window.addEventListener(
+    "scroll",
+    updateNavigation,
+    { passive: true }
+);
 
 
 // =====================================
@@ -983,12 +1145,14 @@ if (
 
 
 // =====================================
-// CONTACT FORM - NO PASSWORD REQUIRED
+// CONTACT FORM
 // =====================================
 
-// Viewer clicks Send Message.
-// Their configured email app opens.
-// They must press Send in their email app.
+// No Gmail password required.
+//
+// Opens the visitor's configured email app.
+//
+// The visitor must press Send in that app.
 
 const contactForm =
     document.getElementById("contactForm");
@@ -1006,17 +1170,18 @@ contactForm?.addEventListener(
         const formData =
             new FormData(contactForm);
 
-        const name =
-            String(formData.get("name") || "").trim();
+        const name = String(
+            formData.get("name") || ""
+        ).trim();
 
-        const email =
-            String(formData.get("email") || "").trim();
+        const email = String(
+            formData.get("email") || ""
+        ).trim();
 
-        const message =
-            String(formData.get("message") || "").trim();
+        const message = String(
+            formData.get("message") || ""
+        ).trim();
 
-
-        // Check required fields
 
         if (!name || !email || !message) {
 
@@ -1032,57 +1197,53 @@ contactForm?.addEventListener(
         }
 
 
-        // Your email address
-
         const ownerEmail =
             "tskeerthana13@gmail.com";
 
 
-        // Email subject
+        const subject = encodeURIComponent(
 
-        const subject =
-            encodeURIComponent(
-                "Portfolio Message from " + name
-            );
+            "Portfolio Message from " + name
 
-
-        // Email body
-
-        const body =
-            encodeURIComponent(
-
-                `Hello Keerthana,\n\n` +
-
-                `Name: ${name}\n` +
-
-                `Email: ${email}\n\n` +
-
-                `Message:\n${message}\n\n` +
-
-                `Thank you.`
-
-            );
+        );
 
 
-        // Open viewer's email application
+        const body = encodeURIComponent(
+
+            "Hello Keerthana,\n\n" +
+
+            "Name: " + name + "\n" +
+
+            "Email: " + email + "\n\n" +
+
+            "Message:\n" + message + "\n"
+
+        );
+
 
         const mailtoLink =
-            `mailto:${ownerEmail}?subject=${subject}&body=${body}`;
 
+            "mailto:" + ownerEmail +
 
-        window.location.href = mailtoLink;
+            "?subject=" + subject +
 
+            "&body=" + body;
 
-        // Display instruction
 
         if (formStatus) {
 
             formStatus.textContent =
-                "Please send the message from your email app. If it did not open, email tskeerthana13@gmail.com directly.";
+
+                "Please press Send in your email app. " +
+
+                "If it does not open, email " +
+
+                ownerEmail + " directly.";
 
         }
 
-        // Keep the form filled in case the email app did not open.
+
+        window.location.href = mailtoLink;
 
     }
 );
@@ -1098,24 +1259,22 @@ window.addEventListener("resize", () => {
 
     clearTimeout(resizeTimer);
 
-    resizeTimer = setTimeout(
-        renderProjects,
-        200
-    );
+    resizeTimer = setTimeout(() => {
 
-    if (
-        window.innerWidth > 850 &&
-        navigation
-    ) {
+        renderProjects();
 
-        navigation.classList.remove("open");
+        if (window.innerWidth > 850) {
 
-        menuBtn?.setAttribute(
-            "aria-expanded",
-            "false"
-        );
+            navigation?.classList.remove("open");
 
-    }
+            menuBtn?.setAttribute(
+                "aria-expanded",
+                "false"
+            );
+
+        }
+
+    }, 200);
 
 });
 
@@ -1127,3 +1286,5 @@ window.addEventListener("resize", () => {
 renderProjects();
 
 loadCertificates();
+
+updateNavigation();
