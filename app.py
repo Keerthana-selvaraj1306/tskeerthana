@@ -13,7 +13,6 @@ from email.utils import parseaddr
 from dotenv import load_dotenv
 
 import os
-import re
 import smtplib
 import ssl
 
@@ -212,9 +211,13 @@ def contact():
     if (
         "\r" in email
         or "\n" in email
-        or not re.fullmatch(
-            r"[^@\s]+@[^@\s]+\.[^@\s]+",
-            email
+        or email.count("@") != 1
+        or any(character.isspace() for character in email)
+        or not email.rpartition("@")[0]
+        or "." not in email.rpartition("@")[2]
+        or any(
+            not label
+            for label in email.rpartition("@")[2].split(".")
         )
         or parseaddr(email)[1] != email
     ):
